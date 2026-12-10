@@ -2,6 +2,10 @@
 
 **Python | GraphQL & REST APIs | Internet Routing | Data Analysis | Prefix Matching**
 
+
+[![Python Tests](https://github.com/riship21/nids-country-reports/actions/workflows/python-tests.yml/badge.svg)](https://github.com/riship21/nids-country-reports/actions/workflows/python-tests.yml)
+
+
 A collection of Python tools for exploring **Autonomous Systems (ASNs)** by country, comparing their global routing influence, and examining **Resource Public Key Infrastructure (RPKI)** authorization for advertised IP prefixes.
 
 Developed during my 2026 participation in the **CAIDA ESCALATE Internet Measurement and High-Performance Computing training program at UC San Diego**. The Python tools below are separate from my HPC training; this repository does not claim that the analysis runs on a supercomputer.
