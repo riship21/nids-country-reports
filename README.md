@@ -88,18 +88,46 @@ Enter a country name or code. This workflow downloads historical RPKI data, fetc
 - **RIPEstat:** Observed BGP prefixes announced by selected ASNs.
 - **RIPE RPKI archives:** VRP snapshots used to evaluate route-origin authorization.
 
+
+## Automated Testing
+
+This repository includes 18 automated unit tests using Python's built-in `unittest` framework.
+
+The tests cover:
+
+- CAIDA API pagination and country filtering
+- Duplicate ASN handling and API errors
+- Hegemony ranking and timestamp calculations
+- IPv4 and IPv6 RPKI prefix validation
+- Valid, Invalid ASN, Invalid Length, and Unknown classifications
+- Radix-tree prefix matching and edge cases
+- RPKI coverage and report calculations
+
+Run all tests locally:
+
+```bash
+python -m pip install -r country-report1/requirements.txt
+python -m pip install pandas py-radix
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions automatically runs the test suite on pushes and pull requests to `main`.
+
+[View Automated Tests](https://github.com/riship21/nids-country-reports/actions/workflows/python-tests.yml)
+
 ## Limitations
 
-- Results depend on the availability, coverage, and timing of external datasets and APIs.
-- The rankings are based on selected metrics and do not provide a complete measure of network importance.
-- RPKI results indicate whether advertised routes match available origin authorizations; they are **not** a comprehensive assessment of network security or malicious behavior.
-- The repository includes a pagination diagnostic script, but **does not yet have a documented automated test suite or CI workflow**. These are future engineering improvements, not completed features.
+- Results depend on the availability and coverage of external APIs and datasets.
+- Network rankings do not provide a complete measure of Internet importance.
+- RPKI validation checks route-origin authorization, not whether network activity is malicious.
+- Automated tests verify individual functions using synthetic data; full end-to-end API workflows are not yet automatically tested.
 
-## Next improvements
+## Future Improvements
 
-- Add repeatable unit tests with mocked API responses for country lookup, pagination, and RPKI validation.
-- Create a combined dependency file and clearer command-line options.
-- Add a small sanitized sample report and an automated test workflow.
+- Add a sanitized sample report showing expected output.
+- Improve command-line arguments and dependency management.
+- Add integration tests for the complete analysis workflows.
+
 
 ## About
 
